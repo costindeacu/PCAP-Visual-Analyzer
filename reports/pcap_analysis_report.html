@@ -1,0 +1,267 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>PCAP Visual Analyzer - Final Report</title>
+
+<style>
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 30px;
+    background: #f3f6fa;
+    color: #25364a;
+    font-family: Arial, sans-serif;
+}
+
+.container {
+    max-width: 1250px;
+    margin: auto;
+}
+
+header {
+    background: #173b5e;
+    color: white;
+    padding: 30px;
+    border-radius: 12px;
+}
+
+header h1 {
+    margin-top: 0;
+}
+
+section {
+    background: white;
+    padding: 25px;
+    margin-top: 25px;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px #0000000c;
+}
+
+h2 {
+    color: #226b9f;
+    margin-top: 0;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 15px;
+    margin-top: 25px;
+}
+
+.card {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px #00000010;
+}
+
+.card h3 {
+    font-size: 14px;
+    color: #65758b;
+}
+
+.number {
+    font-size: 28px;
+    font-weight: bold;
+    color: #2878b5;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+    font-size: 14px;
+}
+
+th, td {
+    padding: 11px;
+    border-bottom: 1px solid #e1e6ed;
+    text-align: left;
+}
+
+th {
+    background: #226b9f;
+    color: white;
+}
+
+tr:hover {
+    background: #f2f7fc;
+}
+
+.chart {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.note {
+    background: #edf5fb;
+    padding: 15px;
+    border-left: 4px solid #2878b5;
+    margin-top: 15px;
+}
+
+footer {
+    text-align: center;
+    color: #718096;
+    margin: 35px;
+    font-size: 13px;
+}
+
+@media(max-width: 650px) {
+    body {
+        padding: 10px;
+    }
+
+    section {
+        padding: 12px;
+        overflow-x: auto;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<header>
+<h1>PCAP Visual Analyzer</h1>
+<p>Automated Network Traffic Analysis Report</p>
+<p>Interactive analysis of PCAP / PCAPNG traffic</p>
+</header>
+
+<div class="cards">
+
+<div class="card">
+<h3>Total Packets</h3>
+<div class="number">1,378</div>
+</div>
+
+<div class="card">
+<h3>Total Traffic</h3>
+<div class="number">517,330</div>
+<p>Bytes</p>
+</div>
+
+<div class="card">
+<h3>Top Protocol</h3>
+<div class="number">TCP</div>
+</div>
+
+<div class="card">
+<h3>Network Conversations</h3>
+<div class="number">64</div>
+</div>
+
+<div class="card">
+<h3>Traffic Duration</h3>
+<div class="number">106 s</div>
+</div>
+
+<div class="card">
+<h3>Traffic Peaks</h3>
+<div class="number">5</div>
+</div>
+
+</div>
+
+<section>
+<h2>1. Executive Summary</h2>
+
+<p>
+The analyzed capture contains 1,378 packets
+and 517,330 bytes of network traffic.
+The most frequent main protocol is TCP.
+</p>
+
+<p>
+The capture contains
+64 conversations
+and 38 host communication links.
+</p>
+
+<p>
+The highest traffic concentration occurred at second
+79, with 192 packets.
+</p>
+
+<div class="note">
+<strong>Analysis note:</strong>
+Traffic peaks are identified using the 95th percentile threshold.
+</div>
+</section>
+
+<section>
+<h2>2. Protocol Hierarchy</h2>
+<table><thead><tr><th>Protocol Layer</th><th>Occurrences</th></tr></thead><tbody><tr><td>ETH</td><td>1378</td></tr><tr><td>IP</td><td>1333</td></tr><tr><td>TCP</td><td>1099</td></tr><tr><td>TLS</td><td>436</td></tr><tr><td>UDP</td><td>234</td></tr><tr><td>QUIC</td><td>173</td></tr><tr><td>DATA</td><td>70</td></tr><tr><td>ARP</td><td>45</td></tr><tr><td>DNS</td><td>37</td></tr><tr><td>HTTP</td><td>6</td></tr><tr><td>_WS.DISSECTOR_BUG</td><td>2</td></tr></tbody></table>
+</section>
+
+<section>
+<h2>3. Protocol Distribution</h2>
+<div class="chart"><div style="height:100%; width:100%;">                        <script>window.PlotlyConfig = {MathJaxConfig: 'local'};</script>
+        <script charset="utf-8" src="https://cdn.plot.ly/plotly-4.1.1.min.js" integrity="sha256-O24V1F27f8pb0glCkelh3cVHLNiHAJ5gCaVtq2aNch8=" crossorigin="anonymous"></script>                <div id="e6bb66e8-4bea-42fb-a0b1-fc7b41469b09" class="plotly-graph-div" style="height:100%; width:100%;"></div>            <script>                window.PLOTLYENV=window.PLOTLYENV || {};                                if (document.getElementById("e6bb66e8-4bea-42fb-a0b1-fc7b41469b09")) {                    Plotly.newPlot(                        "e6bb66e8-4bea-42fb-a0b1-fc7b41469b09",                        [{"domain":{"x":[0.0,1.0],"y":[0.0,1.0]},"hole":0.4,"hovertemplate":"label=%{label}\u003cbr\u003evalue=%{value}\u003cextra\u003e\u003c\u002fextra\u003e","labels":["TCP","TLS","QUIC","ARP","DNS","DATA","HTTP","_WS.DISSECTOR_BUG"],"legendgroup":"","name":"","showlegend":true,"values":{"dtype":"i2","bdata":"kAKxAagALQAlACMAAwABAA=="},"type":"pie","textinfo":"percent+label","textposition":"inside"}],                        {"template":{"data":{"histogram2dcontour":[{"type":"histogram2dcontour","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"choropleth":[{"type":"choropleth","colorbar":{"outlinewidth":0,"ticks":""}}],"histogram2d":[{"type":"histogram2d","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"heatmap":[{"type":"heatmap","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"contourcarpet":[{"type":"contourcarpet","colorbar":{"outlinewidth":0,"ticks":""}}],"contour":[{"type":"contour","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"surface":[{"type":"surface","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"mesh3d":[{"type":"mesh3d","colorbar":{"outlinewidth":0,"ticks":""}}],"scatter":[{"fillpattern":{"fillmode":"overlay","size":10,"solidity":0.2},"type":"scatter"}],"parcoords":[{"type":"parcoords","line":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatterpolargl":[{"type":"scatterpolargl","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"bar":[{"error_x":{"color":"#2a3f5f"},"error_y":{"color":"#2a3f5f"},"marker":{"line":{"color":"#E5ECF6","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"bar"}],"scattergeo":[{"type":"scattergeo","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatterpolar":[{"type":"scatterpolar","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"histogram":[{"marker":{"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"histogram"}],"scattergl":[{"type":"scattergl","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatter3d":[{"type":"scatter3d","line":{"colorbar":{"outlinewidth":0,"ticks":""}},"marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scattermap":[{"type":"scattermap","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatterternary":[{"type":"scatterternary","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scattercarpet":[{"type":"scattercarpet","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"carpet":[{"aaxis":{"endlinecolor":"#2a3f5f","gridcolor":"white","linecolor":"white","minorgridcolor":"white","startlinecolor":"#2a3f5f"},"baxis":{"endlinecolor":"#2a3f5f","gridcolor":"white","linecolor":"white","minorgridcolor":"white","startlinecolor":"#2a3f5f"},"type":"carpet"}],"table":[{"cells":{"fill":{"color":"#EBF0F8"},"line":{"color":"white"}},"header":{"fill":{"color":"#C8D4E3"},"line":{"color":"white"}},"type":"table"}],"barpolar":[{"marker":{"line":{"color":"#E5ECF6","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"barpolar"}],"pie":[{"automargin":true,"type":"pie"}]},"layout":{"autotypenumbers":"strict","colorway":["#636efa","#EF553B","#00cc96","#ab63fa","#FFA15A","#19d3f3","#FF6692","#B6E880","#FF97FF","#FECB52"],"font":{"color":"#2a3f5f"},"hovermode":"closest","hoverlabel":{"align":"left"},"paper_bgcolor":"white","plot_bgcolor":"#E5ECF6","polar":{"bgcolor":"#E5ECF6","angularaxis":{"gridcolor":"white","linecolor":"white","ticks":""},"radialaxis":{"gridcolor":"white","linecolor":"white","ticks":""}},"ternary":{"bgcolor":"#E5ECF6","aaxis":{"gridcolor":"white","linecolor":"white","ticks":""},"baxis":{"gridcolor":"white","linecolor":"white","ticks":""},"caxis":{"gridcolor":"white","linecolor":"white","ticks":""}},"coloraxis":{"colorbar":{"outlinewidth":0,"ticks":""}},"colorscale":{"sequential":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"sequentialminus":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"diverging":[[0,"#8e0152"],[0.1,"#c51b7d"],[0.2,"#de77ae"],[0.3,"#f1b6da"],[0.4,"#fde0ef"],[0.5,"#f7f7f7"],[0.6,"#e6f5d0"],[0.7,"#b8e186"],[0.8,"#7fbc41"],[0.9,"#4d9221"],[1,"#276419"]]},"xaxis":{"gridcolor":"white","linecolor":"white","ticks":"","title":{"standoff":15},"zerolinecolor":"white","automargin":true,"zerolinewidth":2},"yaxis":{"gridcolor":"white","linecolor":"white","ticks":"","title":{"standoff":15},"zerolinecolor":"white","automargin":true,"zerolinewidth":2},"scene":{"xaxis":{"backgroundcolor":"#E5ECF6","gridcolor":"white","linecolor":"white","showbackground":true,"ticks":"","zerolinecolor":"white","gridwidth":2},"yaxis":{"backgroundcolor":"#E5ECF6","gridcolor":"white","linecolor":"white","showbackground":true,"ticks":"","zerolinecolor":"white","gridwidth":2},"zaxis":{"backgroundcolor":"#E5ECF6","gridcolor":"white","linecolor":"white","showbackground":true,"ticks":"","zerolinecolor":"white","gridwidth":2}},"shapedefaults":{"line":{"color":"#2a3f5f"}},"annotationdefaults":{"arrowcolor":"#2a3f5f","arrowhead":0,"arrowwidth":1},"geo":{"bgcolor":"white","landcolor":"#E5ECF6","subunitcolor":"white","showland":true,"showlakes":true,"lakecolor":"white"},"title":{"x":0.05}}},"legend":{"tracegroupgap":0},"title":{"text":"Protocol Distribution"}},                        {"responsive": true}                    )                };            </script>        </div></div>
+</section>
+
+<section>
+<h2>4. Traffic Volume by Protocol</h2>
+<div class="chart"><div style="height:100%; width:100%;">                            <div id="0871a0d8-85d3-483f-9736-3502a37f8f87" class="plotly-graph-div" style="height:100%; width:100%;"></div>            <script>                window.PLOTLYENV=window.PLOTLYENV || {};                                if (document.getElementById("0871a0d8-85d3-483f-9736-3502a37f8f87")) {                    Plotly.newPlot(                        "0871a0d8-85d3-483f-9736-3502a37f8f87",                        [{"hovertemplate":"Protocol=%{x}\u003cbr\u003eVolume (Bytes)=%{y}\u003cbr\u003etext=%{text}\u003cextra\u003e\u003c\u002fextra\u003e","legendgroup":"","marker":{"color":"#636efa","pattern":{"shape":""}},"name":"","orientation":"v","showlegend":false,"text":{"dtype":"f8","bdata":"AAAAABArEkEAAAAAMEAAQQAAAABAXPJAAAAAAABApEAAAAAAABStQAAAAAAAnKdAAAAAAACQgUAAAAAAAGiWQA=="},"textposition":"auto","x":["TCP","TLS","QUIC","ARP","DNS","DATA","HTTP","_WS.DISSECTOR_BUG"],"xaxis":"x","y":{"dtype":"i4","bdata":"xIoEAAYIAgDEJQEAIAoAAIoOAADOCwAAMgIAAJoFAAA="},"yaxis":"y","type":"bar"}],                        {"template":{"data":{"histogram2dcontour":[{"type":"histogram2dcontour","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"choropleth":[{"type":"choropleth","colorbar":{"outlinewidth":0,"ticks":""}}],"histogram2d":[{"type":"histogram2d","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"heatmap":[{"type":"heatmap","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"contourcarpet":[{"type":"contourcarpet","colorbar":{"outlinewidth":0,"ticks":""}}],"contour":[{"type":"contour","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"surface":[{"type":"surface","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"mesh3d":[{"type":"mesh3d","colorbar":{"outlinewidth":0,"ticks":""}}],"scatter":[{"fillpattern":{"fillmode":"overlay","size":10,"solidity":0.2},"type":"scatter"}],"parcoords":[{"type":"parcoords","line":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatterpolargl":[{"type":"scatterpolargl","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"bar":[{"error_x":{"color":"#2a3f5f"},"error_y":{"color":"#2a3f5f"},"marker":{"line":{"color":"#E5ECF6","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"bar"}],"scattergeo":[{"type":"scattergeo","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatterpolar":[{"type":"scatterpolar","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"histogram":[{"marker":{"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"histogram"}],"scattergl":[{"type":"scattergl","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatter3d":[{"type":"scatter3d","line":{"colorbar":{"outlinewidth":0,"ticks":""}},"marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scattermap":[{"type":"scattermap","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatterternary":[{"type":"scatterternary","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scattercarpet":[{"type":"scattercarpet","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"carpet":[{"aaxis":{"endlinecolor":"#2a3f5f","gridcolor":"white","linecolor":"white","minorgridcolor":"white","startlinecolor":"#2a3f5f"},"baxis":{"endlinecolor":"#2a3f5f","gridcolor":"white","linecolor":"white","minorgridcolor":"white","startlinecolor":"#2a3f5f"},"type":"carpet"}],"table":[{"cells":{"fill":{"color":"#EBF0F8"},"line":{"color":"white"}},"header":{"fill":{"color":"#C8D4E3"},"line":{"color":"white"}},"type":"table"}],"barpolar":[{"marker":{"line":{"color":"#E5ECF6","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"barpolar"}],"pie":[{"automargin":true,"type":"pie"}]},"layout":{"autotypenumbers":"strict","colorway":["#636efa","#EF553B","#00cc96","#ab63fa","#FFA15A","#19d3f3","#FF6692","#B6E880","#FF97FF","#FECB52"],"font":{"color":"#2a3f5f"},"hovermode":"closest","hoverlabel":{"align":"left"},"paper_bgcolor":"white","plot_bgcolor":"#E5ECF6","polar":{"bgcolor":"#E5ECF6","angularaxis":{"gridcolor":"white","linecolor":"white","ticks":""},"radialaxis":{"gridcolor":"white","linecolor":"white","ticks":""}},"ternary":{"bgcolor":"#E5ECF6","aaxis":{"gridcolor":"white","linecolor":"white","ticks":""},"baxis":{"gridcolor":"white","linecolor":"white","ticks":""},"caxis":{"gridcolor":"white","linecolor":"white","ticks":""}},"coloraxis":{"colorbar":{"outlinewidth":0,"ticks":""}},"colorscale":{"sequential":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"sequentialminus":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"diverging":[[0,"#8e0152"],[0.1,"#c51b7d"],[0.2,"#de77ae"],[0.3,"#f1b6da"],[0.4,"#fde0ef"],[0.5,"#f7f7f7"],[0.6,"#e6f5d0"],[0.7,"#b8e186"],[0.8,"#7fbc41"],[0.9,"#4d9221"],[1,"#276419"]]},"xaxis":{"gridcolor":"white","linecolor":"white","ticks":"","title":{"standoff":15},"zerolinecolor":"white","automargin":true,"zerolinewidth":2},"yaxis":{"gridcolor":"white","linecolor":"white","ticks":"","title":{"standoff":15},"zerolinecolor":"white","automargin":true,"zerolinewidth":2},"scene":{"xaxis":{"backgroundcolor":"#E5ECF6","gridcolor":"white","linecolor":"white","showbackground":true,"ticks":"","zerolinecolor":"white","gridwidth":2},"yaxis":{"backgroundcolor":"#E5ECF6","gridcolor":"white","linecolor":"white","showbackground":true,"ticks":"","zerolinecolor":"white","gridwidth":2},"zaxis":{"backgroundcolor":"#E5ECF6","gridcolor":"white","linecolor":"white","showbackground":true,"ticks":"","zerolinecolor":"white","gridwidth":2}},"shapedefaults":{"line":{"color":"#2a3f5f"}},"annotationdefaults":{"arrowcolor":"#2a3f5f","arrowhead":0,"arrowwidth":1},"geo":{"bgcolor":"white","landcolor":"#E5ECF6","subunitcolor":"white","showland":true,"showlakes":true,"lakecolor":"white"},"title":{"x":0.05}}},"xaxis":{"anchor":"y","domain":[0.0,1.0],"title":{"text":"Protocol"}},"yaxis":{"anchor":"x","domain":[0.0,1.0],"title":{"text":"Bytes"}},"legend":{"tracegroupgap":0},"title":{"text":"Traffic Volume by Protocol"},"barmode":"relative","showlegend":false},                        {"responsive": true}                    )                };            </script>        </div></div>
+</section>
+
+<section>
+<h2>5. Top 10 Network Conversations</h2>
+<table><thead><tr><th>Transport</th><th>Endpoint A</th><th>Endpoint B</th><th>Packets</th><th>Bytes</th></tr></thead><tbody><tr><td>TCP</td><td>104.18.20.213:80</td><td>192.168.1.8:52690</td><td>125</td><td>159,688</td></tr><tr><td>TCP</td><td>172.64.155.209:443</td><td>192.168.1.8:55350</td><td>260</td><td>156,310</td></tr><tr><td>UDP</td><td>192.168.1.8:60108</td><td>23.212.59.144:443</td><td>105</td><td>44,758</td></tr><tr><td>TCP</td><td>192.168.1.8:49718</td><td>199.165.136.101:443</td><td>122</td><td>21,748</td></tr><tr><td>TCP</td><td>192.168.1.8:58523</td><td>40.126.53.11:443</td><td>22</td><td>12,631</td></tr><tr><td>UDP</td><td>142.251.13.94:443</td><td>192.168.1.8:54425</td><td>23</td><td>11,516</td></tr><tr><td>UDP</td><td>142.251.127.84:443</td><td>192.168.1.8:59786</td><td>22</td><td>11,442</td></tr><tr><td>TCP</td><td>104.18.39.21:443</td><td>192.168.1.8:64160</td><td>90</td><td>10,968</td></tr><tr><td>TCP</td><td>185.60.218.53:5222</td><td>192.168.1.8:52686</td><td>31</td><td>10,643</td></tr><tr><td>TCP</td><td>185.60.218.53:443</td><td>192.168.1.8:52899</td><td>27</td><td>8,643</td></tr></tbody></table>
+</section>
+
+<section>
+<h2>6. Network Communication Graph</h2>
+<div class="chart"><div style="height:100%; width:100%;">                            <div id="568c601d-b466-4e1a-a1db-fb7313ab5a11" class="plotly-graph-div" style="height:100%; width:100%;"></div>            <script>                window.PLOTLYENV=window.PLOTLYENV || {};                                if (document.getElementById("568c601d-b466-4e1a-a1db-fb7313ab5a11")) {                    Plotly.newPlot(                        "568c601d-b466-4e1a-a1db-fb7313ab5a11",                        [{"hoverinfo":"none","line":{"color":"#888","width":1.5},"mode":"lines","x":[0.005462433153036809,0.8738494199168425,null,0.005462433153036809,-0.6526653610785924,null,0.005462433153036809,-0.918040216465365,null,0.005462433153036809,0.4428187508168846,null,0.005462433153036809,-0.6893518882890708,null,0.005462433153036809,0.9146910990126853,null,0.005462433153036809,-0.503691793074142,null,0.005462433153036809,-0.7030141565383601,null,0.005462433153036809,0.7507193490810723,null,0.005462433153036809,0.4247370491497705,null,0.005462433153036809,-0.6868768665392875,null,0.005462433153036809,0.12698326803223012,null,0.005462433153036809,-0.8668600766059248,null,0.005462433153036809,0.27040718038408035,null,0.005462433153036809,0.6659106127232971,null,0.005462433153036809,-0.35966809888417806,null,0.005462433153036809,0.8918391824456019,null,0.005462433153036809,-0.3539684070229673,null,0.005462433153036809,0.913395458468311,null,0.005462433153036809,-0.932006753858581,null,0.005462433153036809,-0.8399657160157549,null,0.005462433153036809,-0.05218732830143027,null,0.005462433153036809,0.4211257230863292,null,0.005462433153036809,0.11000283800391342,null,0.005462433153036809,1.0,null,0.005462433153036809,0.6439826465247469,null,0.005462433153036809,0.304945511580148,null,0.005462433153036809,-0.8513604942390796,null,0.005462433153036809,-0.9349063882980738,null,0.005462433153036809,-0.19601572634688982,null,0.005462433153036809,0.953595206899765,null,0.005462433153036809,-0.5756391986390131,null,0.005462433153036809,-0.49727486597270965,null,0.005462433153036809,-0.16024310321351398,null,0.005462433153036809,0.7134741149958501,null,0.005462433153036809,0.6013281728846404,null,0.005462433153036809,-0.05475559039892513,null,0.39795143295479735,-0.5987274203321464,null],"y":[0.008794210234667355,0.32728123437467965,null,0.008794210234667355,-0.7320023241074478,null,0.008794210234667355,0.37923704152305177,null,0.008794210234667355,0.8026562814756002,null,0.008794210234667355,0.7808705538429774,null,0.008794210234667355,-0.3740966066271477,null,0.008794210234667355,-0.8261653590852002,null,0.008794210234667355,-0.28449575737599025,null,0.008794210234667355,-0.3933708225549382,null,0.008794210234667355,-0.8680840694192034,null,0.008794210234667355,-0.5772971947059318,null,0.008794210234667355,0.9092558683760271,null,0.008794210234667355,0.20179756099889365,null,0.008794210234667355,-0.9549113092711785,null,0.008794210234667355,-0.6435045637297815,null,0.008794210234667355,0.9439846613041264,null,0.008794210234667355,0.523527917946253,null,0.008794210234667355,-0.9084457134422025,null,0.008794210234667355,0.016325724711627077,null,0.008794210234667355,-0.05795140717125501,null,0.008794210234667355,0.5770047353202381,null,0.008794210234667355,0.8808283325565728,null,0.008794210234667355,0.3605927768413746,null,0.008794210234667355,-0.9343793570210215,null,0.008794210234667355,0.18860865544125863,null,0.008794210234667355,0.8121166193248206,null,0.008794210234667355,0.9317845789792512,null,0.008794210234667355,-0.49584243632799746,null,0.008794210234667355,-0.2763257895771883,null,0.008794210234667355,-0.8880308079358314,null,0.008794210234667355,-0.16324771362661525,null,0.008794210234667355,0.5271677310963193,null,0.008794210234667355,0.8298884278444045,null,0.008794210234667355,0.9918578724240665,null,0.008794210234667355,0.6252257214687457,null,0.008794210234667355,-0.8145166525746685,null,0.008794210234667355,-0.9615597673105482,null,-0.4304974633611399,-0.0340813908596685,null],"type":"scatter"},{"hoverinfo":"text","hovertext":["IP: 192.168.1.8\u003cbr\u003eTraffic: 514,596 bytes\u003cbr\u003ePackets: 1,332","IP: 199.165.136.101\u003cbr\u003eTraffic: 22,232 bytes\u003cbr\u003ePackets: 130","IP: 52.97.142.178\u003cbr\u003eTraffic: 648 bytes\u003cbr\u003ePackets: 12","IP: 40.79.141.156\u003cbr\u003eTraffic: 325 bytes\u003cbr\u003ePackets: 6","IP: 98.66.133.186\u003cbr\u003eTraffic: 259 bytes\u003cbr\u003ePackets: 2","IP: 74.151.238.131\u003cbr\u003eTraffic: 162 bytes\u003cbr\u003ePackets: 3","IP: 185.60.218.53\u003cbr\u003eTraffic: 28,513 bytes\u003cbr\u003ePackets: 96","IP: 104.18.39.21\u003cbr\u003eTraffic: 27,996 bytes\u003cbr\u003ePackets: 272","IP: 150.171.109.51\u003cbr\u003eTraffic: 508 bytes\u003cbr\u003ePackets: 8","IP: 192.200.0.109\u003cbr\u003eTraffic: 584 bytes\u003cbr\u003ePackets: 8","IP: 52.123.137.103\u003cbr\u003eTraffic: 1,279 bytes\u003cbr\u003ePackets: 15","IP: 23.103.243.1\u003cbr\u003eTraffic: 1,032 bytes\u003cbr\u003ePackets: 15","IP: 142.251.150.119\u003cbr\u003eTraffic: 1,952 bytes\u003cbr\u003ePackets: 28","IP: 185.40.234.53\u003cbr\u003eTraffic: 633 bytes\u003cbr\u003ePackets: 10","IP: 142.250.110.188\u003cbr\u003eTraffic: 242 bytes\u003cbr\u003ePackets: 4","IP: 52.123.128.14\u003cbr\u003eTraffic: 175 bytes\u003cbr\u003ePackets: 3","IP: 86.124.128.145\u003cbr\u003eTraffic: 218 bytes\u003cbr\u003ePackets: 4","IP: 104.18.32.47\u003cbr\u003eTraffic: 242 bytes\u003cbr\u003ePackets: 4","IP: 192.168.1.1\u003cbr\u003eTraffic: 3,722 bytes\u003cbr\u003ePackets: 37","IP: 23.212.59.144\u003cbr\u003eTraffic: 44,758 bytes\u003cbr\u003ePackets: 105","IP: 40.104.206.34\u003cbr\u003eTraffic: 6,998 bytes\u003cbr\u003ePackets: 25","IP: 40.126.53.11\u003cbr\u003eTraffic: 12,631 bytes\u003cbr\u003ePackets: 22","IP: 20.184.175.17\u003cbr\u003eTraffic: 162 bytes\u003cbr\u003ePackets: 3","IP: 172.64.155.209\u003cbr\u003eTraffic: 156,310 bytes\u003cbr\u003ePackets: 260","IP: 142.251.127.84\u003cbr\u003eTraffic: 11,442 bytes\u003cbr\u003ePackets: 22","IP: 142.251.13.94\u003cbr\u003eTraffic: 11,516 bytes\u003cbr\u003ePackets: 23","IP: 52.123.159.178\u003cbr\u003eTraffic: 316 bytes\u003cbr\u003ePackets: 5","IP: 150.171.28.11\u003cbr\u003eTraffic: 175 bytes\u003cbr\u003ePackets: 3","IP: 34.223.124.45\u003cbr\u003eTraffic: 330 bytes\u003cbr\u003ePackets: 5","IP: 142.251.14.102\u003cbr\u003eTraffic: 462 bytes\u003cbr\u003ePackets: 7","IP: 34.104.35.123\u003cbr\u003eTraffic: 162 bytes\u003cbr\u003ePackets: 3","IP: 104.20.23.154\u003cbr\u003eTraffic: 6,942 bytes\u003cbr\u003ePackets: 20","IP: 18.165.171.116\u003cbr\u003eTraffic: 2,706 bytes\u003cbr\u003ePackets: 12","IP: 185.15.59.224\u003cbr\u003eTraffic: 8,574 bytes\u003cbr\u003ePackets: 22","IP: 104.18.20.213\u003cbr\u003eTraffic: 159,688 bytes\u003cbr\u003ePackets: 125","IP: 192.168.1.2\u003cbr\u003eTraffic: 142 bytes\u003cbr\u003ePackets: 1","IP: 255.255.255.255\u003cbr\u003eTraffic: 142 bytes\u003cbr\u003ePackets: 1","IP: 35.186.224.24\u003cbr\u003eTraffic: 162 bytes\u003cbr\u003ePackets: 3","IP: 20.190.177.85\u003cbr\u003eTraffic: 378 bytes\u003cbr\u003ePackets: 7","IP: 4.250.19.206\u003cbr\u003eTraffic: 162 bytes\u003cbr\u003ePackets: 3"],"marker":{"color":"#2389DA","line":{"color":"white","width":2},"size":[55,16.4464,15,15,15,15,17.7026,17.5992,15,15,15,15,15,15,15,15,15,15,15,20.9516,15,15,15,43.262,15,15,15,15,15,15,15,15,15,15,43.9376,15,15,15,15,15]},"mode":"markers+text","text":["192.168.1.8","199.165.136.101","52.97.142.178","40.79.141.156","98.66.133.186","74.151.238.131","185.60.218.53","104.18.39.21","150.171.109.51","192.200.0.109","52.123.137.103","23.103.243.1","142.251.150.119","185.40.234.53","142.250.110.188","52.123.128.14","86.124.128.145","104.18.32.47","192.168.1.1","23.212.59.144","40.104.206.34","40.126.53.11","20.184.175.17","172.64.155.209","142.251.127.84","142.251.13.94","52.123.159.178","150.171.28.11","34.223.124.45","142.251.14.102","34.104.35.123","104.20.23.154","18.165.171.116","185.15.59.224","104.18.20.213","192.168.1.2","255.255.255.255","35.186.224.24","20.190.177.85","4.250.19.206"],"textposition":"top center","x":[0.005462433153036809,0.8738494199168425,-0.6526653610785924,-0.918040216465365,0.4428187508168846,-0.6893518882890708,0.9146910990126853,-0.503691793074142,-0.7030141565383601,0.7507193490810723,0.4247370491497705,-0.6868768665392875,0.12698326803223012,-0.8668600766059248,0.27040718038408035,0.6659106127232971,-0.35966809888417806,0.8918391824456019,-0.3539684070229673,0.913395458468311,-0.932006753858581,-0.8399657160157549,-0.05218732830143027,0.4211257230863292,0.11000283800391342,1.0,0.6439826465247469,0.304945511580148,-0.8513604942390796,-0.9349063882980738,-0.19601572634688982,0.953595206899765,-0.5756391986390131,-0.49727486597270965,-0.16024310321351398,0.39795143295479735,-0.5987274203321464,0.7134741149958501,0.6013281728846404,-0.05475559039892513],"y":[0.008794210234667355,0.32728123437467965,-0.7320023241074478,0.37923704152305177,0.8026562814756002,0.7808705538429774,-0.3740966066271477,-0.8261653590852002,-0.28449575737599025,-0.3933708225549382,-0.8680840694192034,-0.5772971947059318,0.9092558683760271,0.20179756099889365,-0.9549113092711785,-0.6435045637297815,0.9439846613041264,0.523527917946253,-0.9084457134422025,0.016325724711627077,-0.05795140717125501,0.5770047353202381,0.8808283325565728,0.3605927768413746,-0.9343793570210215,0.18860865544125863,0.8121166193248206,0.9317845789792512,-0.49584243632799746,-0.2763257895771883,-0.8880308079358314,-0.16324771362661525,0.5271677310963193,0.8298884278444045,0.9918578724240665,-0.4304974633611399,-0.0340813908596685,0.6252257214687457,-0.8145166525746685,-0.9615597673105482],"type":"scatter"}],                        {"template":{"data":{"barpolar":[{"marker":{"line":{"color":"white","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"barpolar"}],"bar":[{"error_x":{"color":"#2a3f5f"},"error_y":{"color":"#2a3f5f"},"marker":{"line":{"color":"white","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"bar"}],"carpet":[{"aaxis":{"endlinecolor":"#2a3f5f","gridcolor":"#C8D4E3","linecolor":"#C8D4E3","minorgridcolor":"#C8D4E3","startlinecolor":"#2a3f5f"},"baxis":{"endlinecolor":"#2a3f5f","gridcolor":"#C8D4E3","linecolor":"#C8D4E3","minorgridcolor":"#C8D4E3","startlinecolor":"#2a3f5f"},"type":"carpet"}],"choropleth":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"choropleth"}],"contourcarpet":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"contourcarpet"}],"contour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"contour"}],"heatmap":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"heatmap"}],"histogram2dcontour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2dcontour"}],"histogram2d":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2d"}],"histogram":[{"marker":{"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"histogram"}],"mesh3d":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"mesh3d"}],"parcoords":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"parcoords"}],"pie":[{"automargin":true,"type":"pie"}],"scatter3d":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatter3d"}],"scattercarpet":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattercarpet"}],"scattergeo":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattergeo"}],"scattergl":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattergl"}],"scattermap":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattermap"}],"scatterpolargl":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolargl"}],"scatterpolar":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolar"}],"scatter":[{"fillpattern":{"fillmode":"overlay","size":10,"solidity":0.2},"type":"scatter"}],"scatterternary":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterternary"}],"surface":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"surface"}],"table":[{"cells":{"fill":{"color":"#EBF0F8"},"line":{"color":"white"}},"header":{"fill":{"color":"#C8D4E3"},"line":{"color":"white"}},"type":"table"}]},"layout":{"annotationdefaults":{"arrowcolor":"#2a3f5f","arrowhead":0,"arrowwidth":1},"autotypenumbers":"strict","coloraxis":{"colorbar":{"outlinewidth":0,"ticks":""}},"colorscale":{"diverging":[[0,"#8e0152"],[0.1,"#c51b7d"],[0.2,"#de77ae"],[0.3,"#f1b6da"],[0.4,"#fde0ef"],[0.5,"#f7f7f7"],[0.6,"#e6f5d0"],[0.7,"#b8e186"],[0.8,"#7fbc41"],[0.9,"#4d9221"],[1,"#276419"]],"sequential":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"sequentialminus":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]},"colorway":["#636efa","#EF553B","#00cc96","#ab63fa","#FFA15A","#19d3f3","#FF6692","#B6E880","#FF97FF","#FECB52"],"font":{"color":"#2a3f5f"},"geo":{"bgcolor":"white","lakecolor":"white","landcolor":"white","showlakes":true,"showland":true,"subunitcolor":"#C8D4E3"},"hoverlabel":{"align":"left"},"hovermode":"closest","paper_bgcolor":"white","plot_bgcolor":"white","polar":{"angularaxis":{"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":""},"bgcolor":"white","radialaxis":{"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":""}},"scene":{"xaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"},"yaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"},"zaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"}},"shapedefaults":{"line":{"color":"#2a3f5f"}},"ternary":{"aaxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""},"baxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""},"bgcolor":"white","caxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""}},"title":{"x":0.05},"xaxis":{"automargin":true,"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":"","title":{"standoff":15},"zerolinecolor":"#EBF0F8","zerolinewidth":2},"yaxis":{"automargin":true,"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":"","title":{"standoff":15},"zerolinecolor":"#EBF0F8","zerolinewidth":2}}},"xaxis":{"showgrid":false,"zeroline":false,"visible":false},"yaxis":{"showgrid":false,"zeroline":false,"visible":false},"title":{"text":"Network Communication Graph"},"showlegend":false,"hovermode":"closest"},                        {"responsive": true}                    )                };            </script>        </div></div>
+</section>
+
+<section>
+<h2>7. Network Traffic Timeline</h2>
+<p>
+Average packets per second:
+13.0
+</p>
+<p>
+95th percentile threshold:
+63
+</p>
+<div class="chart"><div style="height:100%; width:100%;">                            <div id="4c3e28b6-9b8b-4ae1-9468-e432624020c8" class="plotly-graph-div" style="height:100%; width:100%;"></div>            <script>                window.PLOTLYENV=window.PLOTLYENV || {};                                if (document.getElementById("4c3e28b6-9b8b-4ae1-9468-e432624020c8")) {                    Plotly.newPlot(                        "4c3e28b6-9b8b-4ae1-9468-e432624020c8",                        [{"line":{"color":"#2878B5","width":2},"mode":"lines","name":"Packets per second","x":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80,81,82,83,84,85,86,87,88,89,90,91,92,93,94,95,96,97,98,99,100,101,102,103,104,105],"y":[5,0,17,6,0,0,5,7,9,6,1,3,4,3,4,6,0,4,7,2,4,5,0,3,6,63,73,26,6,4,6,3,24,113,5,13,3,1,2,4,0,3,6,1,42,54,0,13,10,6,3,7,6,0,9,1,2,9,1,1,41,3,36,4,0,81,5,4,12,11,1,3,9,0,5,73,61,39,9,192,2,4,0,0,3,0,0,7,11,3,3,1,0,5,3,1,6,2,1,12,2,2,37,49,0,8],"type":"scatter"},{"hoverinfo":"text","marker":{"color":"red","size":11,"symbol":"diamond"},"mode":"markers","name":"Traffic peaks","text":["Second: 26\u003cbr\u003ePackets: 73","Second: 33\u003cbr\u003ePackets: 113","Second: 65\u003cbr\u003ePackets: 81","Second: 75\u003cbr\u003ePackets: 73","Second: 79\u003cbr\u003ePackets: 192"],"x":[26,33,65,75,79],"y":[73,113,81,73,192],"type":"scatter"}],                        {"template":{"data":{"barpolar":[{"marker":{"line":{"color":"white","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"barpolar"}],"bar":[{"error_x":{"color":"#2a3f5f"},"error_y":{"color":"#2a3f5f"},"marker":{"line":{"color":"white","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"bar"}],"carpet":[{"aaxis":{"endlinecolor":"#2a3f5f","gridcolor":"#C8D4E3","linecolor":"#C8D4E3","minorgridcolor":"#C8D4E3","startlinecolor":"#2a3f5f"},"baxis":{"endlinecolor":"#2a3f5f","gridcolor":"#C8D4E3","linecolor":"#C8D4E3","minorgridcolor":"#C8D4E3","startlinecolor":"#2a3f5f"},"type":"carpet"}],"choropleth":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"choropleth"}],"contourcarpet":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"contourcarpet"}],"contour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"contour"}],"heatmap":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"heatmap"}],"histogram2dcontour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2dcontour"}],"histogram2d":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2d"}],"histogram":[{"marker":{"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"histogram"}],"mesh3d":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"mesh3d"}],"parcoords":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"parcoords"}],"pie":[{"automargin":true,"type":"pie"}],"scatter3d":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatter3d"}],"scattercarpet":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattercarpet"}],"scattergeo":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattergeo"}],"scattergl":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattergl"}],"scattermap":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattermap"}],"scatterpolargl":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolargl"}],"scatterpolar":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolar"}],"scatter":[{"fillpattern":{"fillmode":"overlay","size":10,"solidity":0.2},"type":"scatter"}],"scatterternary":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterternary"}],"surface":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"surface"}],"table":[{"cells":{"fill":{"color":"#EBF0F8"},"line":{"color":"white"}},"header":{"fill":{"color":"#C8D4E3"},"line":{"color":"white"}},"type":"table"}]},"layout":{"annotationdefaults":{"arrowcolor":"#2a3f5f","arrowhead":0,"arrowwidth":1},"autotypenumbers":"strict","coloraxis":{"colorbar":{"outlinewidth":0,"ticks":""}},"colorscale":{"diverging":[[0,"#8e0152"],[0.1,"#c51b7d"],[0.2,"#de77ae"],[0.3,"#f1b6da"],[0.4,"#fde0ef"],[0.5,"#f7f7f7"],[0.6,"#e6f5d0"],[0.7,"#b8e186"],[0.8,"#7fbc41"],[0.9,"#4d9221"],[1,"#276419"]],"sequential":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"sequentialminus":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]},"colorway":["#636efa","#EF553B","#00cc96","#ab63fa","#FFA15A","#19d3f3","#FF6692","#B6E880","#FF97FF","#FECB52"],"font":{"color":"#2a3f5f"},"geo":{"bgcolor":"white","lakecolor":"white","landcolor":"white","showlakes":true,"showland":true,"subunitcolor":"#C8D4E3"},"hoverlabel":{"align":"left"},"hovermode":"closest","paper_bgcolor":"white","plot_bgcolor":"white","polar":{"angularaxis":{"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":""},"bgcolor":"white","radialaxis":{"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":""}},"scene":{"xaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"},"yaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"},"zaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"}},"shapedefaults":{"line":{"color":"#2a3f5f"}},"ternary":{"aaxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""},"baxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""},"bgcolor":"white","caxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""}},"title":{"x":0.05},"xaxis":{"automargin":true,"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":"","title":{"standoff":15},"zerolinecolor":"#EBF0F8","zerolinewidth":2},"yaxis":{"automargin":true,"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":"","title":{"standoff":15},"zerolinecolor":"#EBF0F8","zerolinewidth":2}}},"shapes":[{"line":{"color":"orange","dash":"dash"},"type":"line","x0":0,"x1":1,"xref":"x domain","y0":63,"y1":63,"yref":"y"}],"annotations":[{"showarrow":false,"text":"95th percentile threshold","x":1,"xanchor":"right","xref":"x domain","y":63,"yanchor":"bottom","yref":"y"}],"legend":{"orientation":"h","yanchor":"bottom","y":1.02,"xanchor":"right","x":1},"title":{"text":"Network Traffic Timeline"},"xaxis":{"title":{"text":"Seconds from capture start"}},"yaxis":{"title":{"text":"Number of packets"}},"hovermode":"x unified"},                        {"responsive": true}                    )                };            </script>        </div></div>
+<h3>Top 10 Traffic Seconds</h3>
+<table><thead><tr><th>Second</th><th>Packets</th></tr></thead><tbody><tr><td>79</td><td>192</td></tr><tr><td>33</td><td>113</td></tr><tr><td>65</td><td>81</td></tr><tr><td>26</td><td>73</td></tr><tr><td>75</td><td>73</td></tr><tr><td>25</td><td>63</td></tr><tr><td>76</td><td>61</td></tr><tr><td>45</td><td>54</td></tr><tr><td>103</td><td>49</td></tr><tr><td>44</td><td>42</td></tr></tbody></table>
+</section>
+
+<section>
+<h2>8. DNS Domain Names</h2>
+<table><thead><tr><th>DNS Domain</th><th>Occurrences</th></tr></thead><tbody><tr><td>example.com</td><td>8</td></tr><tr><td>neverssl.com</td><td>5</td></tr><tr><td>1.1.168.192.in-addr.arpa</td><td>4</td></tr><tr><td>wikipedia.org</td><td>4</td></tr><tr><td>crls.ssl.com</td><td>4</td></tr><tr><td>www.wikipedia.org</td><td>4</td></tr><tr><td>www.bing.com</td><td>2</td></tr><tr><td>beacons.gcp.gvt2.com</td><td>2</td></tr><tr><td>web.whatsapp.com</td><td>2</td></tr><tr><td>ye2.c.lencr.org</td><td>2</td></tr></tbody></table>
+</section>
+
+<section>
+<h2>9. HTTP Hosts</h2>
+<table><thead><tr><th>HTTP Host</th><th>Occurrences</th></tr></thead><tbody><tr><td>crls.ssl.com</td><td>2</td></tr><tr><td>ye2.c.lencr.org</td><td>1</td></tr></tbody></table>
+</section>
+
+<section>
+<h2>10. TLS Server Name Indication</h2>
+<table><thead><tr><th>TLS SNI</th><th>Occurrences</th></tr></thead><tbody><tr><td>login.microsoftonline.com</td><td>1</td></tr><tr><td>web.whatsapp.com</td><td>1</td></tr><tr><td>example.com</td><td>1</td></tr><tr><td>www.wikipedia.org</td><td>1</td></tr></tbody></table>
+</section>
+
+<footer>
+Generated automatically by PCAP Visual Analyzer
+</footer>
+
+</div>
+</body>
+</html>

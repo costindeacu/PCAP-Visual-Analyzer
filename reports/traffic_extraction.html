@@ -1,0 +1,133 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Network Traffic Extraction Report</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f6f9;
+    color: #263445;
+    margin: 0;
+    padding: 30px;
+}
+
+.container {
+    max-width: 1100px;
+    margin: auto;
+}
+
+h1 {
+    color: #183b5b;
+}
+
+h2 {
+    color: #2878b5;
+    margin-top: 35px;
+}
+
+.summary {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.card {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    flex: 1;
+    min-width: 170px;
+    box-shadow: 0 2px 8px #00000012;
+}
+
+.number {
+    font-size: 30px;
+    font-weight: bold;
+    color: #2878b5;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    margin-top: 15px;
+}
+
+th, td {
+    padding: 12px;
+    text-align: left;
+    border-bottom: 1px solid #ddd;
+}
+
+th {
+    background: #2878b5;
+    color: white;
+}
+
+tr:hover {
+    background: #eef5fb;
+}
+
+.empty {
+    padding: 15px;
+    background: white;
+    color: #777;
+}
+
+footer {
+    margin-top: 40px;
+    color: #777;
+    font-size: 13px;
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<h1>Network Traffic Extraction Report</h1>
+<p>DNS, HTTP and TLS Server Name Indication analysis</p>
+
+<div class="summary">
+
+<div class="card">
+<h3>DNS Entries</h3>
+<div class="number">37</div>
+</div>
+
+<div class="card">
+<h3>HTTP Entries</h3>
+<div class="number">3</div>
+</div>
+
+<div class="card">
+<h3>TLS SNI Entries</h3>
+<div class="number">4</div>
+</div>
+
+</div>
+
+<h2>1. DNS Domain Names</h2>
+<p>Domain names extracted from DNS queries.</p>
+<table><thead><tr><th>DNS Domain</th><th>Occurrences</th></tr></thead><tbody><tr><td>example.com</td><td>8</td></tr><tr><td>neverssl.com</td><td>5</td></tr><tr><td>1.1.168.192.in-addr.arpa</td><td>4</td></tr><tr><td>wikipedia.org</td><td>4</td></tr><tr><td>crls.ssl.com</td><td>4</td></tr><tr><td>www.wikipedia.org</td><td>4</td></tr><tr><td>www.bing.com</td><td>2</td></tr><tr><td>beacons.gcp.gvt2.com</td><td>2</td></tr><tr><td>web.whatsapp.com</td><td>2</td></tr><tr><td>ye2.c.lencr.org</td><td>2</td></tr></tbody></table>
+
+<h2>2. HTTP Hosts</h2>
+<p>Host values extracted from HTTP headers.</p>
+<table><thead><tr><th>HTTP Host</th><th>Occurrences</th></tr></thead><tbody><tr><td>crls.ssl.com</td><td>2</td></tr><tr><td>ye2.c.lencr.org</td><td>1</td></tr></tbody></table>
+
+<h2>3. TLS Server Name Indication</h2>
+<p>Server names extracted from TLS ClientHello messages.</p>
+<table><thead><tr><th>TLS SNI</th><th>Occurrences</th></tr></thead><tbody><tr><td>login.microsoftonline.com</td><td>1</td></tr><tr><td>web.whatsapp.com</td><td>1</td></tr><tr><td>example.com</td><td>1</td></tr><tr><td>www.wikipedia.org</td><td>1</td></tr></tbody></table>
+
+<footer>
+Generated automatically by PCAP Visual Analyzer.
+</footer>
+
+</div>
+</body>
+</html>
